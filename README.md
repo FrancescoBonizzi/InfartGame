@@ -29,6 +29,8 @@ Il gioco ironizza sulla correlazione tra cibo, cambiamenti climatici e diritti d
 
 ![Il pianeta Terra di INFART, sempre più in difficoltà man mano che la partita prosegue](docs/screenshots/infart-game-screenshot-2.png)
 
+![Il menù di INFART](docs/screenshots/infart-game-screenshot-menu.png)
+
 ## Tecnologie
 
 La versione web, quella pubblicata, è in [`Web/`](Web): [TypeScript](https://www.typescriptlang.org), [PixiJS 8](https://pixijs.com) per la grafica, [Howler.js](https://howlerjs.com) per l'audio, [Navigo](https://github.com/krasimir/navigo) per le pagine, [Vite](https://vite.dev) per la build.
