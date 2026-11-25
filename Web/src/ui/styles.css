@@ -455,7 +455,7 @@ canvas { display: block; }
     }
 }
 
-/* Startup loader (markup in index.html): the bar runs with no percentage, the script's size is unknown. */
+/* Caricamento iniziale (markup in index.html): barra senza percentuale, il peso dello script non è noto. */
 .avvio {
   position: fixed;
   inset: 0;
@@ -468,8 +468,9 @@ canvas { display: block; }
 }
 
 .avvio__logo {
-  width: 96px;
-  height: 96px;
+  /* Il logo è 62×62: ingrandito oltre si sfoca. */
+  width: 62px;
+  height: 62px;
   object-fit: contain;
   border-radius: 20px;
 }
@@ -503,7 +504,15 @@ canvas { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .avvio__barra span {
     width: 100%;
-    animation: none;
-    opacity: 0.5;
+    animation: avvio-pulsa 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes avvio-pulsa {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.9;
   }
 }
