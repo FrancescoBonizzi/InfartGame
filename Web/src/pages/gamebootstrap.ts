@@ -11,11 +11,14 @@ let app: Application | null = null;
 let gameContainer: HTMLDivElement | null = null;
 let orientationOverlay: HTMLDivElement | null = null;
 let resizeObserver: ResizeObserver | null = null;
+let currentGame: Game | null = null;
+// Uscire da /game mentre initGame è fermo su un await chiama destroyGame a metà: ogni ripresa controlla di essere
+// ancora la sessione corrente, altrimenti la partita partirebbe in un contenitore staccato o sopra un'altra.
+let session = 0;
 
 export async function initGame(container: HTMLElement) {
-  if (app) {
-    destroyGame();
-  }
+  destroyGame();
+  const mySession = session;
 
   container.innerHTML = `
     <div id="game-wrapper">
@@ -41,9 +44,9 @@ export async function initGame(container: HTMLElement) {
     "#orientation-overlay",
   );
 
-  app = new Application();
+  const newApp = new Application();
 
-  await app.init({
+  await newApp.init({
     background: "#1CB3DE",
     width: GAME_W,
     height: GAME_H,
@@ -52,10 +55,17 @@ export async function initGame(container: HTMLElement) {
     autoDensity: true,
     resolution: Math.min(window.devicePixelRatio || 1, 2),
   });
+  // destroy su un'Application non ancora inizializzata lancia: la si assegna solo a init finito.
+  if (mySession !== session) {
+    newApp.destroy(true, { children: true });
+    return;
+  }
+  app = newApp;
 
   try {
     await (screen.orientation as any).lock("landscape");
   } catch {}
+  if (mySession !== session) return;
 
   resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(gameContainer);
@@ -67,9 +77,11 @@ export async function initGame(container: HTMLElement) {
     const loadingThing = new LoadingThing(app);
     loadingThing.show();
     const infartAssets = await loadAssets();
+    if (mySession !== session) return;
     loadingThing.hide();
 
     const game = new Game(infartAssets, app, SoundManagerInstance);
+    currentGame = game;
     SoundManagerInstance.playGameSoundTrack();
 
     app.ticker.add((time) => {
@@ -119,6 +131,9 @@ function resize() {
 }
 
 export function destroyGame() {
+  session++;
+  currentGame?.destroy();
+  currentGame = null;
   if (!app) {
     return;
   }
