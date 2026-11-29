@@ -45,7 +45,7 @@ class Controller {
         return this._pressed;
     }
 
-    // I listener stanno su window: senza dispose sopravvivono alla partita, una copia in più a ogni partita.
+    // Il target (di default window) vive più della partita: senza dispose ogni partita lascia i suoi listener.
     public dispose() {
         this._target.removeEventListener("keydown", this.downHandler);
         this._target.removeEventListener("keyup", this.upHandler);

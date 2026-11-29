@@ -29,6 +29,7 @@ class Game {
 
     private _score: number = 0;
     private _isGameOverTimeoutStarted = false;
+    private _gameOverTimeout: ReturnType<typeof setTimeout> | null = null;
 
     constructor(
         assets: InfartAssets,
@@ -153,7 +154,7 @@ class Game {
             ScoreRepository.setScore( 'vegetables', 'gameover',this._gemmeManager.totalVegetablesEaten);
             ScoreRepository.setScore( 'farts', 'gameover', this._player.totalFarts);
 
-            setTimeout(() => {
+            this._gameOverTimeout = setTimeout(() => {
                 router.navigate(`/gameover`);
             }, 5000);
 
@@ -187,6 +188,10 @@ class Game {
 
     destroy() {
         this._controller.dispose();
+        // Uscendo prima dei 5 s, il timer porterebbe al game over della partita successiva.
+        if (this._gameOverTimeout) clearTimeout(this._gameOverTimeout);
+        // Il battito è in loop e lo fermano solo l'overlay o l'esplosione: uscendo a metà resterebbe sul menu.
+        this._soundManager.stopHeartBeat();
     }
 }
 
