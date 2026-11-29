@@ -185,6 +185,9 @@ class Game {
         }
     }
 
+    destroy() {
+        this._controller.dispose();
+    }
 }
 
 export default Game;

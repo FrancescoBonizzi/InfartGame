@@ -16,8 +16,7 @@
 
 * {
     -webkit-tap-highlight-color: transparent;
-    /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport; il pinch lo blocca main.ts.
-       Lo scorrimento delle pagine resta. */
+    /* Niente zoom col doppio tocco: iOS ignora user-scalable=no del viewport; il pinch in Safari lo blocca main.ts. */
     touch-action: manipulation;
 }
 
@@ -520,8 +519,7 @@ canvas { display: block; }
   }
 }
 
-/* Nella partita nessun gesto del browser, bande del letterbox comprese: ogni tocco è del gioco. Solo qui e
-   non su ogni canvas, perché uno swipe partito da un canvas fuori dalla partita deve far scorrere la pagina. */
+/* Nella partita nessun gesto del browser, bande del letterbox comprese: ogni tocco è del gioco. */
 #game-wrapper,
 #game-wrapper * {
     touch-action: none;
