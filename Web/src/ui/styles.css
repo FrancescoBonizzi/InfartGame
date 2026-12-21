@@ -1,3 +1,10 @@
+@font-face {
+    font-family: "Patrick Hand SC";
+    src: url("/assets/fonts/PatrickHandSC-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
 :root {
     --ink: #e5e7eb;
     --accent: #22d3ee;
