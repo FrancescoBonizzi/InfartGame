@@ -52,3 +52,5 @@ Il gioco risponde su `http://localhost:5173/infart-play/`: il percorso coincide 
 ## Licenza
 
 Codice, grafica e audio sono rilasciati sotto [licenza MIT](LICENSE). Il font Patrick Hand SC resta sotto la sua licenza, riportata in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+Questo è un progetto personale e non accetto contributi. Il codice è qui perché chiunque possa prenderlo e proseguire per conto suo: fai pure un fork.
