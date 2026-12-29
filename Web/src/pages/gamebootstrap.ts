@@ -47,6 +47,8 @@ export async function initGame(container: HTMLElement) {
   const newApp = new Application();
 
   await newApp.init({
+    // PixiJS di suo sceglierebbe WebGL, dove ripiega comunque se il browser non ha WebGPU.
+    preference: "webgpu",
     background: "#1CB3DE",
     width: GAME_W,
     height: GAME_H,

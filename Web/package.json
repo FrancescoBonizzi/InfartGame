@@ -16,6 +16,6 @@
   "dependencies": {
     "howler": "^2.2.4",
     "navigo": "^8.11.1",
-    "pixi.js": "^8.6.2"
+    "pixi.js": "^8.24.0"
   }
 }
